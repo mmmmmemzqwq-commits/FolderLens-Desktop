@@ -1,0 +1,39 @@
+.network-page { overflow: auto; }
+
+.network-chart { height: 6rem; display: block; }
+.network-detail .network-chart { height: 4.75rem; }
+.network-workspace { flex: 1 0 auto; min-width: 0; }
+.network-table-scroll { max-height: 44vh; overflow: auto; }
+.network-process-table { min-width: 29rem; }
+.network-readout { display: flex; flex-wrap: wrap; gap: .125rem .75rem; }
+.network-field {
+  min-height: 1.875rem;
+  border: 1px solid #cbd5e1;
+  border-radius: .375rem;
+  padding-inline: .5rem;
+  background: #fff;
+  font-size: .75rem;
+}
+.dark .network-field { border-color: #475569; background: #0f172a; }
+.network-field:disabled { opacity: .6; }
+
+@media (min-width: 741px) {
+  .network-workspace {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(15.5rem, 31vw, 20rem);
+    flex: 1 0 13rem;
+    min-height: 0;
+  }
+  .network-table { display: flex; flex-direction: column; min-height: 0; min-width: 0; }
+  .network-table-scroll { flex: 1; min-height: 0; max-height: none; }
+  .network-detail { overflow: auto; border-top-width: 0; border-left-width: 1px; }
+}
+
+@media (max-height: 650px) {
+  .network-chart { height: 4.75rem; }
+  .network-detail .network-chart { height: 4.25rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .network-page button { transition: none; }
+}

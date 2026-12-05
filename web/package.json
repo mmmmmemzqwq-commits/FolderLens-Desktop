@@ -1,0 +1,32 @@
+{
+  "name": "folderlens-desktop-ui",
+  "private": true,
+  "version": "4.2.7-preview.6",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --config vite.desktop.config.ts --open /desktop.html",
+    "build": "npm run build:desktop",
+    "typecheck": "tsc -p tsconfig.desktop.json",
+    "preview": "vite preview --config vite.desktop.config.ts --open /desktop.html",
+    "build:desktop": "npm run typecheck && vite build --config vite.desktop.config.ts",
+    "test": "node --test tests/*.test.mjs",
+    "test:desktop:browser": "node --test tests/desktop-bundle.e2e.mjs tests/desktop-browser.e2e.mjs tests/novice-hints-browser.e2e.mjs"
+  },
+  "dependencies": {
+    "clsx": "^2.1.1",
+    "lucide-react": "^0.511.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "tailwind-merge": "^3.3.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.1.7",
+    "@types/react": "^19.1.2",
+    "@types/react-dom": "^19.1.2",
+    "@vitejs/plugin-react": "^4.5.0",
+    "playwright-core": "1.58.2",
+    "tailwindcss": "^4.1.7",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.5"
+  }
+}

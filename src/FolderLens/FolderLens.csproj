@@ -1,0 +1,59 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets/FolderLens.ico</ApplicationIcon>
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+    <AssemblyTitle>FolderLens</AssemblyTitle>
+    <Version>4.2.7-preview.6</Version>
+    <InformationalVersion>4.2.7-preview.6.desktop.6</InformationalVersion>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <FileVersion>4.2.7.6</FileVersion>
+    <AssemblyVersion>4.2.0.0</AssemblyVersion>
+    <FolderLensDisplayVersion>M4.2 Preview 6 · 桌面集成 6</FolderLensDisplayVersion>
+    <Description>查找占用空间的文件和文件夹，并对比两次扫描的变化。</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Assets/FolderLens.ico" LogicalName="FolderLens.AppIcon.ico" />
+    <AssemblyMetadata Include="FolderLensDisplayVersion" Value="$(FolderLensDisplayVersion)" />
+    <AssemblyMetadata Include="FolderLensReleaseVersion" Value="$(Version)" />
+    <AssemblyMetadata Include="FolderLensUpdateManifestUrl" Value="$(FolderLensUpdateManifestUrl)" Condition="'$(FolderLensUpdateManifestUrl)' != ''" />
+    <AssemblyMetadata Include="FolderLensReleasePageUrl" Value="$(FolderLensReleasePageUrl)" Condition="'$(FolderLensReleasePageUrl)' != ''" />
+    <!-- Immutable product knowledge; no directory enumeration, remote plugins or local skill instructions as device actions. -->
+    <EmbeddedResource Include="AgentSkills/windows-pc-troubleshooting/SKILL.md" LogicalName="FolderLens.Optimization.SKILL.md" />
+    <EmbeddedResource Include="AgentSkills/windows-pc-troubleshooting/references/performance.md" LogicalName="FolderLens.Optimization.performance.md" />
+    <EmbeddedResource Include="AgentSkills/windows-pc-troubleshooting/references/browser-software.md" LogicalName="FolderLens.Optimization.browser-software.md" />
+    <EmbeddedResource Include="AgentSkills/windows-pc-troubleshooting/references/recovery.md" LogicalName="FolderLens.Optimization.recovery.md" />
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.3537.50" />
+    <InternalsVisibleTo Include="FolderLens.DesktopPreferencesAcceptance" />
+    <InternalsVisibleTo Include="FolderLens.Pilot2Fixture" />
+    <InternalsVisibleTo Include="FolderLens.Pilot3Fixture" />
+    <InternalsVisibleTo Include="FolderLens.Pilot4FileAcceptance" />
+    <InternalsVisibleTo Include="FolderLens.Pilot4Fixture" />
+    <InternalsVisibleTo Include="FolderLens.Pilot4Coverage" />
+    <InternalsVisibleTo Include="FolderLens.Pilot3TempAcceptance" />
+    <InternalsVisibleTo Include="FolderLens.Pilot3StartupAcceptance" />
+    <InternalsVisibleTo Include="FolderLens.ModernStartupAcceptance" />
+    <InternalsVisibleTo Include="FolderLens.Pilot3NetworkAcceptance" />
+    <InternalsVisibleTo Include="FolderLens.NetworkMeterAcceptance" />
+    <InternalsVisibleTo Include="FolderLens.NetworkSessionP104Acceptance" />
+    <InternalsVisibleTo Include="FolderLens.DiagnosticSnapshotCaptureAcceptance" />
+    <InternalsVisibleTo Include="FolderLens.OptimizerLocalToolsAcceptance" />
+    <InternalsVisibleTo Include="FolderLens.UpdateCheckAcceptance" />
+    <InternalsVisibleTo Include="FolderLens.WebViewStartupAcceptance" />
+    <InternalsVisibleTo Include="FolderLens.DesktopCleanupAcceptance" />
+    <InternalsVisibleTo Include="SystemMaintenanceAcceptance" />
+    <InternalsVisibleTo Include="FolderLens.CleanupAiAssessorAcceptance" />
+  </ItemGroup>
+  <!-- The WebView2 NuGet targets add a WPF reference even for a WinForms-only app. -->
+  <Target Name="RemoveUnusedWebViewWpf" BeforeTargets="ResolveAssemblyReferences">
+    <ItemGroup>
+      <Reference Remove="@(Reference)" Condition="'%(Reference.Filename)' == 'Microsoft.Web.WebView2.Wpf'" />
+    </ItemGroup>
+  </Target>
+</Project>

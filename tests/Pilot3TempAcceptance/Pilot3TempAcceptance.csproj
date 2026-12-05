@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../src/FolderLens/DesktopTempSession*.cs" />
+    <Compile Include="../../src/FolderLens/TempPreviewService*.cs" />
+    <Compile Include="../../src/FolderLens/CleanupRuleCatalog.cs" />
+    <Compile Include="../../src/FolderLens/CleanupRiskCatalog.cs" />
+    <Compile Include="../../src/FolderLens/CleanupAiTarget.cs" />
+    <Compile Include="../../src/FolderLens/TempSystemStorage.cs" />
+    <Compile Include="../../src/FolderLens/TempRecoveryService*.cs" />
+    <Compile Include="../../src/FolderLens/RecoveryNative.cs" />
+    <Compile Include="../../src/FolderLens/FileLockLookup.cs" />
+    <Compile Include="../../src/FolderLens/FolderScanner.cs" />
+    <Compile Include="../../src/FolderLens/DiskScanDetails.cs" />
+    <Compile Include="../../src/FolderLens/DirectoryContents.cs" />
+    <Compile Include="../../src/FolderLens/LocalDirectory.cs" />
+    <Compile Include="../../src/FolderLens/LocalHandlePath.cs" />
+    <Compile Include="../../src/FolderLens/PreviewStorage.cs" />
+  </ItemGroup>
+</Project>

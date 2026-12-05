@@ -1,0 +1,120 @@
+.ai-page {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  background: #fff;
+}
+
+.dark .ai-page { background: #1a202c; }
+
+.ai-page-header {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem 1rem;
+  padding: .625rem 1rem;
+  border-bottom-width: 1px;
+}
+
+.ai-column {
+  width: min(100%, 54rem);
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 3vw, 2rem);
+}
+
+.ai-settings-column {
+  width: min(100%, 42rem);
+  margin-block: 1.25rem;
+}
+
+.ai-field {
+  width: 100%;
+  min-width: 0;
+  min-height: 2.25rem;
+  border: 1px solid #cbd5e1;
+  border-radius: .5rem;
+  padding: .4375rem .6875rem;
+  background: #fff;
+  font-size: .875rem;
+}
+
+.ai-field:disabled { opacity: .7; }
+.ai-field::placeholder { color: #657387; }
+.dark .ai-field { border-color: #475569; background: #121822; }
+.dark .ai-field::placeholder { color: #a2aec0; }
+
+.ai-optimizer-page { min-height: 0; overflow: hidden; }
+.ai-transcript { display: flex; flex: 1 1 0; min-height: 0; min-width: 0; }
+.ai-log { flex: 1; min-width: 0; min-height: 0; overflow: auto; overscroll-behavior-y: contain; overflow-anchor: none; }
+.ai-text { white-space: pre-wrap; overflow-wrap: anywhere; }
+.ai-question { display: block; height: 3.875rem; resize: none; }
+.ai-attachment-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: .3rem;
+  min-height: 1.75rem;
+  border: 1px solid #d1dae5;
+  border-radius: .375rem;
+  padding-inline: .375rem;
+  font-size: .75rem;
+}
+.ai-attachment-chip input { accent-color: #0f62fe; }
+.ai-attachment-chip:has(input:checked) { border-color: #8ab2e4; background: #eaf3ff; }
+.dark .ai-attachment-chip { border-color: #45546a; }
+.dark .ai-attachment-chip:has(input:checked) { border-color: #759fcf; background: #203956; }
+.ai-attachment-disabled { color: #617083; border-style: dashed; }
+.dark .ai-attachment-disabled { color: #9eabc0; }
+.ai-context-text { white-space: pre-wrap; overflow-wrap: anywhere; unicode-bidi: plaintext; }
+
+.ai-markdown { white-space: pre-wrap; overflow-wrap: anywhere; }
+.ai-markdown > * + * { margin-top: .5rem; }
+.ai-markdown h1, .ai-markdown h2, .ai-markdown h3 { font-weight: 650; }
+.ai-markdown h1 { font-size: 1.0625rem; }
+.ai-markdown h2 { font-size: 1rem; }
+.ai-markdown ol { list-style-type: decimal; }
+.ai-markdown ul { list-style-type: disc; }
+.ai-markdown ol, .ai-markdown ul { padding-inline-start: 1.5rem; }
+.ai-markdown li + li { margin-top: .125rem; }
+.ai-markdown blockquote { border-inline-start: .1875rem solid #a4b1c1; padding-inline-start: .625rem; }
+.ai-markdown code { border-radius: .1875rem; padding-inline: .2rem; background: #edf2f7; font-size: .9em; }
+.dark .ai-markdown code { background: #283449; }
+
+.ai-stream-cursor {
+  display: inline-block;
+  width: .1875rem;
+  height: .875rem;
+  vertical-align: middle;
+  background: currentColor;
+  animation: ai-stream-blink .9s step-end infinite;
+}
+
+@keyframes ai-stream-blink { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .ai-stream-cursor { animation: none; } }
+
+.ai-composer-actions {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: .5rem .75rem;
+}
+
+/* Compress chrome, not the viewport: the log takes the available height. */
+@media (max-height: 540px) {
+  .ai-optimizer-page > .ai-page-header { padding-block: .25rem; row-gap: .25rem; }
+  .ai-composer-content { padding-block: .3125rem; }
+  .ai-composer .ai-question { height: 2.5rem; padding-block: .25rem; }
+  .ai-composer fieldset { margin-block-start: .25rem; }
+  .ai-composer #optimizer-scope, .ai-composer #optimizer-destination, .ai-composer legend { line-height: 1.2; }
+  .ai-composer .ai-attachment-chip { min-height: 1.625rem; }
+  .ai-composer .ai-composer-actions button { min-height: 2rem; padding-block: .25rem; }
+  .ai-log > .ai-column { padding-block: .5rem; }
+}
+
+@media (max-width: 500px) {
+  .ai-composer-actions { flex-wrap: wrap; }
+  .ai-composer-actions > :last-child { margin-inline-start: auto; }
+}
